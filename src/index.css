@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f1f2ee;
+  --color-grid: #d8dad3;
+  --color-sheet: #fbfbf9;
+  --color-graphite: #2a2a30;
+  --color-lead: #5b5b63;
+  --color-crayon: #e8611a;
+  --color-crayon-ink: #a8400b;
+  --color-crayon-wash: #f7d2bc;
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-hand: "Gaegu", "Wanted Sans Variable", cursive;
+}
+
+html {
+  background-color: var(--color-paper);
+  /* 5mm 방안지 — 성장도표 용지 */
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}
+
+body {
+  margin: 0;
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-crayon-ink);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-graphite);
+}
+
+/* 부모 B 막대 = 흑연 빗금 (색으로 성별을 나누지 않는다) */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, var(--color-graphite) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--color-graphite);
+}
+/* 상한 때문에 덜 받는 구간 */
+.lost {
+  background-image: repeating-linear-gradient(135deg, var(--color-crayon) 0 1.5px, transparent 1.5px 5px);
+  background-color: color-mix(in srgb, var(--color-crayon-wash) 55%, transparent);
+}
+
+.bar-grow {
+  transition: height 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-grow {
+    transition: none;
+  }
+}
+
+/* ---- 정적 SEO 가이드 (JS 없이도 읽히는 본문) ---- */
+.noscript-note {
+  max-width: 1120px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+.guide {
+  margin: 56px 0 0;
+  padding: 0 20px 72px;
+}
+.guide-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--color-sheet);
+  border-top: 3px solid var(--color-graphite);
+  padding: 36px clamp(20px, 5vw, 64px) 44px;
+}
+.guide-inner > * {
+  max-width: 44rem;
+}
+.guide h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.guide h3 {
+  font-size: 1.15rem;
+  font-weight: 750;
+  margin: 2.25rem 0 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-grid);
+}
+.guide p,
+.guide li,
+.guide dd {
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.guide p {
+  margin: 0 0 0.85rem;
+}
+.guide ul {
+  padding-left: 1.2rem;
+  margin: 0 0 0.85rem;
+}
+.guide table {
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+  width: 100%;
+}
+.guide th,
+.guide td {
+  border-bottom: 1px solid var(--color-grid);
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.guide thead th {
+  border-bottom: 2px solid var(--color-graphite);
+  font-weight: 700;
+}
+.guide .faq dt {
+  font-weight: 700;
+  margin-top: 1.1rem;
+}
+.guide .faq dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-lead);
+}
+.guide .disclaimer {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--color-lead);
+}
+@media (max-width: 640px) {
+  .guide table {
+    display: block;
+    overflow-x: auto;
+  }
+}
