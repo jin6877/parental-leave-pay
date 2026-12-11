@@ -104,16 +104,17 @@ export function calcSingleParent(rules: Rules, wage: number, months: number): Le
  * 6+6 부모육아휴직제 — 한 사람 몫.
  * bothEligible=true(부모 모두 자녀 생후 18개월 내 사용)면 첫 6개월에 특례 상한, 7개월부터 일반 규칙.
  * 부모가 함께 쓰므로 기간은 최대 18개월(일반 규칙 연장 요건 충족).
- * 간소화: 실제로는 두 번째 부모가 휴직을 시작한 달부터 특례가 붙지만, 여기선 각자 첫 6개월에 적용.
+ * 특례 상한은 부모가 '공통으로 사용한 기간'(= 짧은 쪽 개월 수, 최대 6개월)만큼만 적용된다.
+ * specialMonths 로 그 개월 수를 받고, 넘는 달(6개월 이내라도)은 일반 규칙.
  */
-export function calcSixPlusSix(rules: Rules, wage: number, months: number, bothEligible: boolean): LeaveResult {
+export function calcSixPlusSix(rules: Rules, wage: number, months: number, bothEligible: boolean, specialMonths = 6): LeaveResult {
   if (!bothEligible) return calcGeneral(rules, wage, months, true)
   const s = rules.sixPlusSix
   const g = rules.general
   const n = clampMonths(months, g.extendedMonths)
   const rows: MonthRow[] = []
   for (let m = 1; m <= n; m++) {
-    const sm = s.months.find((x) => x.month === m)
+    const sm = m <= specialMonths ? s.months.find((x) => x.month === m) : undefined
     if (sm) rows.push(makeRow(m, wage, sm.rate, sm.cap, s.floor, true))
     else {
       const t = tierFor(g.tiers, m)
@@ -139,8 +140,9 @@ export function calcCouple(
   b: { wage: number; months: number },
   bothEligible: boolean,
 ): CoupleResult {
-  const ra = calcSixPlusSix(rules, a.wage, a.months, bothEligible)
-  const rb = calcSixPlusSix(rules, b.wage, b.months, bothEligible)
+  const shared = Math.min(a.months, b.months)
+  const ra = calcSixPlusSix(rules, a.wage, a.months, bothEligible, shared)
+  const rb = calcSixPlusSix(rules, b.wage, b.months, bothEligible, shared)
   const ga = calcGeneral(rules, a.wage, a.months, true)
   const gb = calcGeneral(rules, b.wage, b.months, true)
   const total = ra.total + rb.total

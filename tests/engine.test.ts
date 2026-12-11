@@ -95,3 +95,12 @@ test('기준 연도 자동 선택·월 라벨', () => {
   assert.equal(pickRuleYear('2029-01', [2026, 2027], 2026), 2027)
   assert.equal(monthLabel('2026-11', 3), '2027.01')
 })
+
+test('6+6 특례는 공통 사용 기간(짧은 쪽)만큼만 적용', () => {
+  const c = calcCouple(R26, { wage: 500 * MAN, months: 6 }, { wage: 500 * MAN, months: 2 }, true)
+  // A: 1~2개월 특례 250·250, 3개월 일반 250, 4~6개월 일반 200 → 500+250+600 = 1,350만
+  assert.equal(c.a.total, 1350 * MAN)
+  // B: 2개월 특례 250·250 = 500만
+  assert.equal(c.b.total, 500 * MAN)
+  assert.equal(c.a.rows.filter((r) => r.special).length, 2)
+})
